@@ -15,8 +15,8 @@ namespace MVVMBasic.ViewModels
       get { return messageForEldan; }
       set {
         // Basic
-        messageForEldan = value;
-        OnPropertyChanged();
+        //messageForEldan = value;
+        //PropertyChanged();
 
         // Even Better
         if (value != null)
