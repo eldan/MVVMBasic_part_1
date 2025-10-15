@@ -1,0 +1,54 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MVVMBasic.ViewModels
+{
+  internal class ExampleViewModel :  ViewModelBase
+  {
+    // get and set for MessageForEldan
+    private string messageForEldan;
+    public string MessageForEldan
+    {
+      get { return messageForEldan; }
+      set {
+        // Basic
+        messageForEldan = value;
+        OnPropertyChanged();
+
+        // Even Better
+        if (value != null)
+        {
+          messageForEldan = value;
+          OnPropertyChanged();
+        }
+      }
+    }
+
+    // get and set for UserInput
+    public string userInput;
+    public string UserInput
+    {
+      get { return userInput; }
+      set
+      {
+        userInput = value;
+        if (userInput != null && userInput.Length > 5)
+        {
+          MessageForEldan = "The field has more than 5 characters";
+        }
+        else
+        {
+          MessageForEldan = "The field has 5 or fewer characters";
+        }
+        OnPropertyChanged();
+      }
+    }
+
+    // constructor
+    public ExampleViewModel() {
+    }
+  }
+}
